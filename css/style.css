@@ -227,3 +227,45 @@ p { margin: 0 0 1rem; max-width: 62ch; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* Profile photo (right side of hero): arch shape, no overlap */
+.hero { grid-template-columns: 1.1fr 0.9fr; }
+.hero > * { min-width: 0; }
+.hero-side { display: grid; gap: 1.6rem; justify-items: center; width: 100%; max-width: 390px; justify-self: center; }
+.portrait {
+  position: relative;
+  margin: 0;
+  width: min(100%, 290px);
+  aspect-ratio: 4 / 5;
+  border-radius: 999px 999px 28px 28px;
+  border: 2px solid rgba(192, 132, 252, 0.65);
+  box-shadow: 0 24px 70px -18px var(--glow);
+  animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) 0.2s both;
+}
+.portrait::before {
+  content: ""; position: absolute; inset: -12px;
+  border-radius: 999px 999px 40px 40px;
+  border: 1px dashed rgba(192, 132, 252, 0.35);
+  pointer-events: none;
+}
+.portrait img {
+  width: 100%; height: 100%; display: block;
+  object-fit: cover; object-position: center 15%;
+  border-radius: 999px 999px 26px 26px;
+}
+.hero-side .code-card { width: 100%; }
+.hero-side .code-card pre { font-size: 0.78rem; line-height: 1.7; padding: 1rem 1.1rem; }
+@media (max-width: 860px) {
+  .hero { grid-template-columns: 1fr; }
+  .hero-side { max-width: 340px; }
+  .portrait { width: min(100%, 260px); }
+}
+
+/* About quick info */
+.info-row { list-style: none; margin: 1.4rem 0 0; padding: 0; display: grid; gap: 0.6rem; }
+.info-row li { color: var(--text); font-size: 0.98rem; }
+.info-row span { display: inline-block; min-width: 8.5rem; color: var(--orchid); font-family: var(--font-code); font-size: 0.82rem; }
+
+/* Achievement stats */
+.achievements .stat { font: 700 1.7rem var(--font-head); color: var(--orchid); line-height: 1.1; margin-bottom: 0.2rem; text-shadow: 0 0 24px var(--glow); }
+@media (max-width: 860px) { .info-row span { display: block; min-width: 0; } }
